@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    container_name: student-app-container
+    ports:
+      - "9010:9010"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/student_db?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Leetcode.com222
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-container
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: Leetcode.com222
+      MYSQL_DATABASE: student_db
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pLeetcode.com222"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
